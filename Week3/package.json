@@ -1,0 +1,27 @@
+{
+  "name": "week3",
+  "version": "1.0.0",
+  "description": "SIT725 Week 3 Practice",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ferdinand7103/SIT725_s226255534"
+  },
+  "keywords": [
+    "Nodejs",
+    "Express",
+    "Materialize",
+    "HTML",
+    "JS",
+    "CSS"
+  ],
+  "author": "Ferdinand Jacques Liauw",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}

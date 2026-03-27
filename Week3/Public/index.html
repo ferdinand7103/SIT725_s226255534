@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SIT 725 Week 3 - Reading List</title>
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lobster&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <nav>
+    <div class="nav-wrapper navbar-size">
+      <a href="#" class="logo">
+        <img class="user-image-size" src="/Images/logo.png" alt="App logo" />
+      </a>
+      <ul id="nav-mobile" class="right hide-on-med-and-down">
+        <li>
+          <a target="_blank" href="https://github.com/ferdinand7103">About Me</a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="main-body">
+    <div class="container">
+      <div class="row">
+        <div class="col s12 center-align lobster_font">
+          <h1 id="heading">Reading List</h1>
+          <p class="flow-text">Add, edit, delete, and filter books. Saved in your browser (localStorage).</p>
+        </div>
+      </div>
+
+      <div class="row" style="margin-top: 10px;">
+        <div class="col s12 m8">
+          <div class="input-field">
+            <input id="searchInput" type="text" autocomplete="off">
+            <label for="searchInput">Search by title or author</label>
+          </div>
+        </div>
+
+        <div class="col s12 m4">
+          <div class="input-field">
+            <select id="statusFilter">
+              <option value="all" selected>All statuses</option>
+              <option value="Want to read">Want to read</option>
+              <option value="Reading">Reading</option>
+              <option value="Finished">Finished</option>
+            </select>
+            <label>Status filter</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="row" style="margin-top: 5px;">
+        <div class="col s12 center-align">
+          <a href="#addModal"
+            class="waves-effect waves-light btn click-me-button modal-trigger"
+            id="openAdd">
+            <i class="material-icons left">add</i>Add a book
+          </a>
+        </div>
+      </div>
+
+      <div class="row" style="margin-top: 10px;">
+        <div class="col s12">
+          <div class="row" id="bookSection"></div>
+          <div class="row" id="emptyState" style="display:none;">
+            <div class="col s12 center-align">
+              <p class="flow-text">No books found. Click “Add a book”.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="addModal" class="modal modal-fixed-footer">
+      <div class="modal-content">
+        <h4 id="modalTitle">Add Book</h4>
+        <div class="row">
+          <form class="col s12" id="bookForm">
+            <div class="row">
+              <div class="input-field col s12 m6">
+                <input id="bookTitle" type="text" class="validate" required>
+                <label for="bookTitle">Title</label>
+              </div>
+              <div class="input-field col s12 m6">
+                <input id="bookAuthor" type="text" class="validate">
+                <label for="bookAuthor">Author</label>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="input-field col s12 m6">
+                <select id="bookStatus">
+                  <option value="Want to read" selected>Want to read</option>
+                  <option value="Reading">Reading</option>
+                  <option value="Finished">Finished</option>
+                </select>
+                <label>Status</label>
+              </div>
+
+              <div class="input-field col s12 m6">
+                <input id="bookRating" type="number" min="1" max="5" step="1">
+                <label for="bookRating">Rating (1-5)</label>
+              </div>
+            </div>
+
+            <div class="row" style="margin-bottom: 0;">
+              <div class="input-field col s12">
+                <textarea id="bookNotes" class="materialize-textarea"></textarea>
+                <label for="bookNotes" class="active">Notes (optional)</label>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <a href="#!" class="modal-close waves-effect waves-light btn-flat" id="cancelModal">Cancel</a>
+        <a href="#!" class="waves-effect waves-light btn" id="saveBookBtn">
+          <i class="material-icons left">save</i> Save
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.0.js" integrity="sha256-JlqSTELeR4TLqP0OG9dxM7yDPqX1ox/HfgiSLBj8+kM="
+    crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+  <script src="/js/scripts.js"></script>
+</body>
+
+</html>
