@@ -1,0 +1,156 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  line-height: 1.5;
+  color: #1a1a1a;
+  background: #f4f6f8;
+}
+
+.page-header {
+  background: #2c5282;
+  color: #fff;
+  padding: 1.5rem 1rem 2rem;
+}
+
+.page-header h1 {
+  margin: 0 0 0.35rem;
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.subtitle {
+  margin: 0;
+  opacity: 0.92;
+  font-size: 0.95rem;
+}
+
+.wrap {
+  max-width: 520px;
+  margin: -1.25rem auto 2rem;
+  padding: 0 1rem;
+}
+
+.card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 1.25rem 1.25rem 1.5rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.card h2 {
+  margin: 0 0 1rem;
+  font-size: 1.15rem;
+}
+
+.form label {
+  display: block;
+  margin-bottom: 0.75rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.form input {
+  display: block;
+  width: 100%;
+  margin-top: 0.35rem;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid #cbd5e0;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+.form input:focus {
+  outline: 2px solid #63b3ed;
+  outline-offset: 1px;
+  border-color: #4299e1;
+}
+
+.req {
+  color: #c53030;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn.primary {
+  background: #2b6cb0;
+  color: #fff;
+  margin-top: 0.25rem;
+}
+
+.btn.primary:hover {
+  background: #2c5282;
+}
+
+.btn.danger {
+  background: #fff;
+  color: #c53030;
+  border: 1px solid #feb2b2;
+  flex-shrink: 0;
+}
+
+.btn.danger:hover {
+  background: #fff5f5;
+}
+
+.message {
+  margin: 0.75rem 0 0;
+  min-height: 1.25rem;
+  font-size: 0.9rem;
+}
+
+.message.error {
+  color: #c53030;
+}
+
+.muted {
+  color: #718096;
+  margin: 0;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.book-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.book-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.book-item:last-child {
+  border-bottom: none;
+}
+
+.book-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.book-info .author {
+  color: #4a5568;
+  font-size: 0.9rem;
+}

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Week 4 — Book Library</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+
+<body>
+  <header class="page-header">
+    <h1>My Book Library</h1>
+    <p class="subtitle">Books are saved in <strong>MongoDB</strong>.</p>
+  </header>
+
+  <main class="wrap">
+    <section class="card" aria-labelledby="add-heading">
+      <h2 id="add-heading">Add a book</h2>
+      <form id="bookForm" class="form">
+        <label>
+          Title <span class="req">*</span>
+          <input type="text" name="title" id="title" required autocomplete="off" />
+        </label>
+        <label>
+          Author
+          <input type="text" name="author" id="author" autocomplete="off" />
+        </label>
+        <label>
+          Year (optional)
+          <input type="number" name="year" id="year" min="0" max="9999" placeholder="e.g. 2024" />
+        </label>
+        <button type="submit" class="btn primary">Add book</button>
+      </form>
+      <p id="formMessage" class="message" role="status"></p>
+    </section>
+
+    <section class="card" aria-labelledby="list-heading">
+      <h2 id="list-heading">Your books</h2>
+      <p id="loading" class="muted">Loading…</p>
+      <ul id="bookList" class="book-list hidden"></ul>
+      <p id="empty" class="muted hidden">No books yet. Add one above.</p>
+    </section>
+  </main>
+
+  <script src="/js/scripts.js"></script>
+</body>
+
+</html>
