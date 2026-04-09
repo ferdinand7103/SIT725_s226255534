@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Books Catalogue</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <h1>Books Catalogue developed by s226255534</h1>
+        <p class="intro">
+          Click the button below to get all food items from the server:
+        </p>
+        <button type="button" id="btnGetAll" class="btnGetAll">
+          Get all books
+        </button>
+      </header>
+
+      <section class="card">
+        <div id="status" class="status" aria-live="polite"></div>
+        <ul id="booksList" class="booksList"></ul>
+      </section>
+
+      <section id="bookDetails" class="bookDetails" hidden>
+        <h2 class="detailsHeading">Book details</h2>
+        <dl class="detailsList">
+          <dt>Title</dt>
+          <dd id="detailTitle"></dd>
+          <dt>Author</dt>
+          <dd id="detailAuthor"></dd>
+          <dt>Year</dt>
+          <dd id="detailYear"></dd>
+          <dt>Genre</dt>
+          <dd id="detailGenre"></dd>
+          <dt>Summary</dt>
+          <dd id="detailSummary" class="detailSummary"></dd>
+          <dt>Price (AUD)</dt>
+          <dd id="detailPrice"></dd>
+        </dl>
+      </section>
+    </main>
+
+    <script src="/js/scripts.js"></script>
+  </body>
+</html>
