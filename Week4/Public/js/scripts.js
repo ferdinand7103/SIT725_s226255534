@@ -27,17 +27,35 @@ async function loadBooks() {
       return;
     }
 
-    for (const book of books) {
-      const li = document.createElement("li");
-      li.className = "book-item";
+    const coverImages = [
+      "/Images/book1.png",
+      "/Images/book2.png",
+      "/Images/book3.png",
+    ];
 
-      const info = document.createElement("div");
-      info.className = "book-info";
-      const yearText =
+    books.forEach((book, index) => {
+      const card = document.createElement("div");
+      card.className = "book-card";
+
+      const cover = document.createElement("img");
+      cover.className = "book-cover";
+      cover.src = coverImages[index % coverImages.length];
+      cover.alt = `Cover for ${book.title}`;
+
+      const body = document.createElement("div");
+      body.className = "book-card-body";
+
+      const title = document.createElement("div");
+      title.className = "book-card-title";
+      title.textContent = book.title;
+
+      const meta = document.createElement("div");
+      meta.className = "book-card-meta";
+      const yearBadge =
         book.year != null && book.year !== ""
-          ? ` (${book.year})`
+          ? `<span class="book-year">${book.year}</span>`
           : "";
-      info.innerHTML = `<strong>${book.title}</strong>${yearText}<br /><span class="author">${book.author || "—"}</span>`;
+      meta.innerHTML = `<span class="book-author">${book.author || "—"}</span>${yearBadge}`;
 
       const del = document.createElement("button");
       del.type = "button";
@@ -45,10 +63,14 @@ async function loadBooks() {
       del.textContent = "Delete";
       del.addEventListener("click", () => removeBook(book.id));
 
-      li.appendChild(info);
-      li.appendChild(del);
-      bookList.appendChild(li);
-    }
+      body.appendChild(title);
+      body.appendChild(meta);
+      body.appendChild(del);
+
+      card.appendChild(cover);
+      card.appendChild(body);
+      bookList.appendChild(card);
+    });
 
     bookList.classList.remove("hidden");
   } catch (err) {
