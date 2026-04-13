@@ -22,12 +22,24 @@ async function getBookById(id) {
   return doc ? doc.toJSON() : null;
 }
 
+function parsePrice(value) {
+  try {
+    const decimal = mongoose.Types.Decimal128.fromString(String(value));
+    return decimal;
+  } catch {
+    const err = new mongoose.Error.ValidatorError({ message: "price must be a valid number", path: "price", value });
+    const ve = new mongoose.Error.ValidationError();
+    ve.errors.price = err;
+    throw ve;
+  }
+}
+
 async function createBook(data) {
   checkUnknownFields(data);
 
   const payload = { ...data };
   if (payload.price !== undefined) {
-    payload.price = mongoose.Types.Decimal128.fromString(String(payload.price));
+    payload.price = parsePrice(payload.price);
   }
 
   const book = new Book(payload);
@@ -54,7 +66,7 @@ async function updateBook(id, data) {
 
   const payload = { ...data };
   if (payload.price !== undefined) {
-    payload.price = mongoose.Types.Decimal128.fromString(String(payload.price));
+    payload.price = parsePrice(payload.price);
   }
 
   Object.assign(doc, payload);
