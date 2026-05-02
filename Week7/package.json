@@ -1,0 +1,15 @@
+{
+  "name": "week7-task-board",
+  "version": "1.0.0",
+  "description": "SIT725 Week 7 - Real-time Collaborative Task Board using Socket.IO",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "author": "Ferdinand Jacques Liauw",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.18.2",
+    "socket.io": "^4.8.1"
+  }
+}

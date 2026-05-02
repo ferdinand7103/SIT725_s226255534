@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Task Board</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+<header>
+  <h1>Live Task Board</h1>
+  <div id="user-count">Users online: <span id="count">1</span></div>
+</header>
+
+<div class="add-bar">
+  <input type="text" id="task-input" placeholder="Enter a new task..." maxlength="120" />
+  <button id="add-btn">Add Task</button>
+</div>
+
+<div class="board">
+  <div class="column" id="col-todo">
+    <div class="column-header">
+      To Do
+      <span class="col-badge" id="badge-todo">0</span>
+    </div>
+    <div class="task-list" id="list-todo"></div>
+  </div>
+
+  <div class="column" id="col-inprogress">
+    <div class="column-header">
+      In Progress
+      <span class="col-badge" id="badge-inprogress">0</span>
+    </div>
+    <div class="task-list" id="list-inprogress"></div>
+  </div>
+
+  <div class="column" id="col-done">
+    <div class="column-header">
+      Done
+      <span class="col-badge" id="badge-done">0</span>
+    </div>
+    <div class="task-list" id="list-done"></div>
+  </div>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/script.js"></script>
+</body>
+</html>
